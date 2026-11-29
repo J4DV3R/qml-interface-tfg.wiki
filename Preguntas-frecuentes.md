@@ -5,7 +5,7 @@ _Respuestas cortas a dudas habituales._
 ## Uso
 
 **¿Por qué no puedo ejecutar un nodo?**
-Porque le falta una entrada conectada (estado *Incompleto*) o porque tiene un parámetro no válido; el panel de parámetros indica cuál. Consulta [Flujos y nodos](Flujos-y-nodos).
+Porque le falta una entrada conectada (estado **Faltan entradas**) o porque tiene un parámetro no válido; el panel de parámetros indica cuál. Consulta [Flujos y nodos](Flujos-y-nodos).
 
 **Si cambio un parámetro, ¿se vuelve a entrenar todo?**
 No. Solo se recalculan el nodo cambiado y los que dependen de él; el resto se reutiliza de la caché.
