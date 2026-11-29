@@ -12,6 +12,8 @@ Abre QML Workbench. Se carga la plantilla **«Clasificación QML»**, un flujo d
 Dataset ──▶ QML ──▶ Procesado de resultados ──▶ Resultados
 ```
 
+![Plantilla «Clasificación QML» recién abierta](images/plantilla-clasificacion.png)
+
 - **Dataset** carga los datos.
 - **QML** parte los datos, los prepara y entrena el modelo.
 - **Procesado de resultados** calcula las métricas y las referencias clásicas.
@@ -45,6 +47,8 @@ Los cambios válidos se aplican al momento. Si un valor no es válido, por ejemp
 
 Debajo del formulario, el recuadro **Tiempo estimado** muestra cuánto tardará el entrenamiento en tu equipo y cuánto costaría en un procesador cuántico real. Con la plantilla, la simulación tarda menos de un segundo.
 
+![Parámetros del nodo QML y estimación de tiempo](images/parametros-y-estimacion.png)
+
 > **Qué hace el modelo.** Cada flor se codifica en cuatro qubits, una medida por qubit. El circuito tiene pesos ajustables, se mide un qubit y el signo del resultado decide la especie. Entrenar consiste en buscar los pesos que mejor separan las especies de entrenamiento. Lo explican con más detalle [Aprendizaje automático cuántico](Aprendizaje-automatico-cuantico) y [Modelo: QCNN](Modelo-QCNN).
 
 ## 4. Ejecutar
@@ -57,7 +61,10 @@ Al terminar, los cuatro nodos aparecen en estado **Hecho**.
 
 ## 5. Leer el resultado
 
-Los paneles inferiores muestran el informe. Con la plantilla sin cambios deberías ver exactamente estos valores, porque todo está fijado por semillas:
+Los paneles inferiores muestran el informe. Con la plantilla sin cambios deberías ver estos valores, porque todo está fijado por semillas:
+
+![Resultados de la plantilla](images/resultados.png)
+
 
 | | Entrenamiento | Validación | Test |
 |---|---|---|---|
@@ -67,7 +74,7 @@ Los paneles inferiores muestran el informe. Con la plantilla sin cambios deberí
 
 **Cómo leerlo:**
 - **El modelo aprende.** Acierta 13 de las 15 flores de test, muy por encima de la referencia que siempre predice la misma especie (clase mayoritaria).
-- **El modelo se eligió con validación.** De todos los pasos del entrenamiento se conservó el de menor error en validación, que fue el paso 15. Test solo se usa al final, una vez, para no hacer trampa sin querer.
+- **El modelo se eligió con validación.** De todos los pasos del entrenamiento se conservó el de menor error en validación (el paso 13 o el 15: desde el paso 4 la pérdida de validación es prácticamente constante y los candidatos solo difieren en la última cifra decimal, así que el desempate puede cambiar con la versión de NumPy; el resultado de test es el mismo). Test solo se usa al final, una vez, para no hacer trampa sin querer.
 - **La referencia clásica gana.** Una regresión logística con las mismas cuatro medidas acierta todas. Estas dos especies son fáciles de separar, así que este experimento demuestra que el flujo funciona, no que el modelo cuántico tenga ventaja.
 - **Con 15 flores de test, cada acierto vale casi siete puntos.** Una diferencia pequeña entre dos configuraciones puede ser casualidad. Consulta [Evaluación y métricas](Evaluacion-y-metricas).
 
