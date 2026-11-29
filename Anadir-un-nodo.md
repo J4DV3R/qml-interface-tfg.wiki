@@ -49,6 +49,16 @@ En lugar de que la vista decida por el tipo de nodo, el nodo declara lo que admi
 
 El motor guarda la salida del nodo bajo una firma que depende de su tipo, de sus parámetros y de todo lo que tiene aguas arriba. Por eso `run` debe ser **determinista**: con las mismas entradas y parámetros, la misma salida. Si usa números aleatorios, la semilla debe ser un parámetro.
 
+## Añadir una plantilla
+
+Una plantilla es un `.qmlflow` normal ([Proyectos](Proyectos#formato-qmlflow)) guardado en `src/workbench/templates/`. La aplicación lista todos los archivos de esa carpeta y muestra su `name` y su `description` en la página de inicio y en **Archivo → Nuevo desde plantilla**.
+
+1. Monta el flujo en la aplicación y guárdalo.
+2. Edita `name` y `description` en el archivo.
+3. Cópialo a `src/workbench/templates/<identificador>.qmlflow`. El nombre del archivo, sin la extensión, es el identificador que usa `python -m src.workbench.run --template <identificador>`.
+
+Para el ejecutable de Windows, las plantillas se empaquetan al construirlo, así que hay que reconstruirlo.
+
 ## Pruebas
 
 Añade a `tests/test_workbench.py` una prueba que construya un flujo con el nodo y lo ejecute con `Engine` sin interfaz. Las pruebas de arquitectura comprobarán automáticamente que el nodo no importa Qt.
