@@ -63,7 +63,7 @@ No todo lo que entra en un circuito influye en lo que se mide. El **cono de luz*
 
 **Por qué `v1` ignora una característica:** en la capa 2, la última CNOT del filtro de convolución, CNOT(2→0), coincide con la CNOT del pooling, y dos CNOT iguales seguidas se anulan. Como consecuencia, la salida de `v1` no depende de la cuarta característica ni de tres de los pesos de la capa 2. `v1-param-pool` rompe esa cancelación con las rotaciones del pooling. En `qibo`, los dos pesos sin efecto son la $R_Z$ del qubit fuente justo antes de la CNOT del pooling, porque conmuta con el control y el qubit se descarta después.
 
-**Recomendación:** usa `v1-param-pool` o `qibo` si quieres que el modelo aproveche las cuatro características. `v1` se mantiene porque es la arquitectura con la que se hicieron los estudios de referencia de la plataforma.
+**Recomendación:** usa `v1-param-pool` si quieres que el modelo aproveche las cuatro características con un coste moderado; `qibo` cuesta unas 4 veces más circuitos y solo aporta una mejora clara en algunos casos (ver más abajo). `v1` se mantiene porque es la arquitectura con la que se hicieron los estudios de referencia de la plataforma.
 
 ## Parámetros configurables
 
@@ -99,7 +99,21 @@ Todos están en el nodo QML. La lista completa está en [Configurar y ejecutar u
 - **Iris:** entre 0,82 y 0,93.
 - **Frente a las referencias:** supera siempre a la clase mayoritaria y queda por debajo de la regresión logística, entre 0,03 y 0,18 puntos según el conjunto y la configuración.
 
-Tómalo como orientación: las variantes `v1-param-pool` y `qibo` todavía no se han evaluado con el mismo protocolo.
+**Comportamiento observado de las tres variantes** (simulación exacta, las mismas diez particiones, Adam con 100 pasos y ocho semillas; accuracy de test media):
+
+| | `v1` | `v1-param-pool` | `qibo` |
+|---|---|---|---|
+| Breast Cancer, angular | 0,911 | 0,923 | 0,927 |
+| Breast Cancer, fase | 0,874 | 0,931 | 0,937 |
+| Iris, angular | 0,903 | 0,997 | 1,000 |
+| Iris, fase | 0,855 | 0,924 | 0,994 |
+| Circuitos por entrenamiento (Breast Cancer) | 1 313 400 | 2 029 800 | 8 159 000 |
+
+- **Corregir la cancelación ayuda:** las dos variantes corregidas superan a `v1` de forma consistente entre particiones.
+- **`qibo` frente a `v1-param-pool`:** `qibo` solo mejora claramente a `v1-param-pool` en Iris con codificación de fase, y gasta unas 4 veces más circuitos.
+- **Frente a la regresión logística** (0,937 en Breast Cancer y 1,000 en Iris), la logística sigue igual o por delante. Con `qibo` y codificación de fase en Breast Cancer, la diferencia es de una milésima.
+
+Tómalo como orientación: los conjuntos son pequeños y todo es simulación.
 
 ## Limitaciones
 
@@ -115,4 +129,5 @@ Tómalo como orientación: las variantes `v1-param-pool` y `qibo` todavía no se
 
 <!-- Fuentes internas: src/qcnn_architectures.py, src/fast_qcnn.py, results/diagnostics/light-cone*/,
      docs/bsc/cost-estimates*.md, results/variational/C-partitions (tabla tab_phaseC_summary),
+     results/variational/D-architectures/analysis.md (tabla tab_phaseD_summary),
      docs/TFG-technical-log.md §§37, 40 -->
